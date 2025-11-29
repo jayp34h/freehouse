@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login • House Price AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- NEW PART (added JS file) -->
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+
+</head>
+
+<body class="auth-body">
+
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <h1 class="auth-title">🏠 House Price <span style="color:#00e0b8">AI</span></h1>
+        <p class="auth-subtitle">Welcome! Please log in to continue</p>
+
+        {% if error %}
+        <div class="auth-error">{{ error }}</div>
+        {% endif %}
+
+        <form method="POST" class="auth-form">
+            <label>Your Name</label>
+            <input type="text" name="name" placeholder="Enter your full name" required>
+
+            <label>Email</label>
+            <input type="email" name="email" placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Create a password" required>
+
+            <button type="submit" class="btn-primary auth-btn">Log in</button>
+        </form>
+
+        <p class="auth-note">Demo Login — Enter any name, email & password.</p>
+    </div>
+</div>
+
+</body>
+</html>

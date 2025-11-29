@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price AI</title>
+
+    <!-- Flask static linking -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+
+<body>
+
+    <!-- TOP NAVBAR -->
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <span class="logo-icon">🏠</span>
+                <span class="logo-text">House Price <span>AI</span></span>
+            </div>
+            <nav class="nav-links">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#info" class="nav-link">How it works</a>
+                <a href="#faq" class="nav-link">FAQ</a>
+            </nav>
+        </div>
+
+        <!-- PROFILE LINK -->
+        <div class="nav-right">
+            <a href="{{ url_for('profile') }}" class="profile-box"
+                style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <div class="profile-icon">👤</div>
+                <span class="profile-name">View Profile</span>
+            </a>
+        </div>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+        <div class="hero-inner">
+            <div class="hero-card">
+                <h1>Check your home's AI price</h1>
+                <p>Enter your property details below and get an instant estimated value powered by Machine Learning.</p>
+
+                <div class="search-row">
+                    <input type="text" id="location-input" placeholder="Eg. Society name, Area, City (optional)">
+                    <button class="btn-search" id="search-btn" type="button">Search</button>
+                </div>
+
+                <!-- ML FORM -->
+                <form action="/predict" method="POST" class="form-grid" id="price-form">
+
+                    <div class="field">
+                        <label for="area">Area (sq.ft)</label>
+                        <input type="number" id="area" name="area" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="bedrooms">Bedrooms</label>
+                        <input type="number" id="bedrooms" name="bedrooms" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="bathrooms">Bathrooms</label>
+                        <input type="number" id="bathrooms" name="bathrooms" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="stories">Stories</label>
+                        <input type="number" id="stories" name="stories" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="parking">Parking (no. of cars)</label>
+                        <input type="number" id="parking" name="parking" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="mainroad">Main Road</label>
+                        <select id="mainroad" name="mainroad">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="guestroom">Guest Room</label>
+                        <select id="guestroom" name="guestroom">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="basement">Basement</label>
+                        <select id="basement" name="basement">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="hotwater">Hot Water Heating</label>
+                        <select id="hotwater" name="hotwater">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="ac">Air Conditioning</label>
+                        <select id="ac" name="ac">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="prefarea">Preferred Area</label>
+                        <select id="prefarea" name="prefarea">
+                            <option value="yes">Yes</option>
+                            <option value="no">No</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="furnishing">Furnishing</label>
+                        <select id="furnishing" name="furnishing">
+                            <option value="furnished">Furnished</option>
+                            <option value="semi-furnished">Semi-furnished</option>
+                            <option value="unfurnished">Unfurnished</option>
+                        </select>
+                    </div>
+
+                    <div class="field full-width">
+                        <button class="btn-primary" id="predict-btn" type="submit">
+                            Get AI Price Estimate
+                        </button>
+                    </div>
+                </form>
+
+                {% if prediction_text %}
+                <div class="result-box show" id="result-box">
+                    <span>Estimated price</span>
+                    <h2>{{ prediction_text }}</h2>
+                    <p class="result-note">This is an AI-based estimate. Actual market prices may vary.</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+
+    <!-- INFO SECTION -->
+    <section id="info" class="info-section">
+        <h2>Explore house prices with House Price AI</h2>
+        <p class="info-sub">
+            Our model is trained on historic housing data similar to your dataset. Change values and see how your price
+            moves.
+        </p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>Real-world data</h3>
+                <p>Model trained on hundreds of property records to understand pricing trends.</p>
+            </div>
+            <div class="info-card">
+                <h3>Instant estimate</h3>
+                <p>Just fill in details – area, bedrooms, amenities – and get a price instantly.</p>
+            </div>
+            <div class="info-card">
+                <h3>Better decisions</h3>
+                <p>Use it as a guide for negotiations, budgeting and planning your next move.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+        <h2>Your questions answered</h2>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                How accurate is the AI price? <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-answer">
+                It's a best estimate based on the historical dataset. Real prices can be higher or lower.
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <button class="faq-question">
+                Which algorithm are you using? <span class="faq-arrow">▾</span>
+            </button>
+            <div class="faq-answer">
+                The prediction is made using a Random Forest model trained on Housing.csv.
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <p>© 2025 House Price AI · Inspired by Rightmove · Built with ❤️ using Flask</p>
+    </footer>
+
+</body>
+
+</html>
